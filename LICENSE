@@ -1,10 +1,20 @@
-Home Warranty License
 Copyright (c) 2026 Anas Kintab (أنس كنتاب)
 
-Permission is hereby granted, free of charge, to any person to use, copy, publish and distribute this software in its original, unmodified form, for personal or commercial purposes, subject to the following conditions:
+All rights reserved.
 
-1. The above copyright notice, the developer's name, and this license must be included in all copies or substantial portions of the software.
-2. No modification is permitted: you may not alter, adapt, translate, or create derivative works from this software, in whole or in part, without prior written permission from the copyright holder.
-3. Configuration for your own deployment (such as inserting your own Firebase project settings and allowed email addresses) is permitted and is not considered modification.
+You may use and publish/distribute this software, unmodified and
+without prior permission, provided that this copyright notice, the
+author's name (Anas Kintab / أنس كنتاب), and this license text are
+kept intact in every copy.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+Modification and derivative works are not permitted without prior
+written permission from the copyright holder. Deployment
+configuration required to run the software as-is (for example,
+inserting your own Firebase project settings and allowlist emails
+in the cloud version) is permitted and is not a modification.
+
+يُسمح باستخدام هذا البرنامج ونشره دون إذن مسبق بشرط عدم تعديله
+وبقاء اسم المؤلف أنس كنتاب وهذا الإسناد كما هما في كل نسخة.
+لا يُسمح بالتعديل أو إنشاء أعمال مشتقة دون إذن كتابي من المؤلف.
+تهيئة النشر اللازمة للتشغيل كما هو (مثل وضع إعدادات مشروع
+Firebase الخاص بك وبريدك في قائمة السماح) مسموحة وليست تعديلًا.
