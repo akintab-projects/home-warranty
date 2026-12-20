@@ -1,0 +1,162 @@
+<!--
+  الفواتير والضمان — النسخة المحلية
+  © 2026 أنس كنتاب (Anas Kintab) — جميع الحقوق محفوظة.
+  يُسمح باستخدام هذا البرنامج ونشره دون إذن مسبق بشرط عدم تعديله
+  وبقاء هذا الإسناد واسم المؤلف كما هما. لا يُسمح بالتعديل أو
+  إنشاء أعمال مشتقة دون إذن كتابي من المؤلف.
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12100b"><title>الفواتير والضمان</title>
+<style>
+:root{--bg:#12100b;--card:#1d1a12;--card2:#282216;--text:#f5f0e1;--muted:#b8ab8a;--accent:#e8c476;--line:#3a3220;--danger:#e0655a;--warn:#e8b34b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;background:rgba(18,16,11,.97);border-bottom:1px solid var(--line);padding:14px 16px;z-index:5}
+h1{margin:0;font-size:22px}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+main{max-width:980px;margin:auto;padding:14px 14px 90px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:10px 14px}
+button.primary{background:var(--accent);color:#1d1808;border-color:var(--accent);font-weight:700}
+input,select,textarea{width:100%;background:#171410;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}.hidden{display:none!important}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.chip{white-space:nowrap;border-radius:999px;padding:8px 14px}.chip.on{background:var(--accent);color:#1d1808;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card.expired{border-color:#7a3a34}.card.near{border-color:#7a622a}
+.thumb{height:150px;background:linear-gradient(145deg,#2e2614,#1d1a12);display:flex;align-items:center;justify-content:center;font-size:52px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.body{padding:12px}.name{font-weight:700;font-size:17px}.small{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.7}
+.tag{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;margin-top:6px}
+.badge{font-weight:700}.badge.expired{color:var(--danger)}.badge.near{color:var(--warn)}.badge.ok{color:#9ccc65}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;width:min(94vw,520px);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}label{display:block;margin:12px 0 5px;color:var(--muted);font-size:14px}
+#login{max-width:420px;margin:12vh auto;text-align:center;padding:20px}
+.fab{position:fixed;bottom:18px;inset-inline-end:18px;border-radius:999px;padding:15px 22px;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:6}
+</style></head><body>
+<div id="app">
+<header><div class="row"><div class="grow"><h1>🛡️ الفواتير والضمان</h1><div class="sub">النسخة المحلية — بياناتك وصورك على جهازك فقط، دون حساب أو إنترنت</div></div>
+<button id="calBtn">📅 تقويم</button><button id="exportBtn">تصدير نسخة احتياطية</button><button id="importBtn">استيراد</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></header>
+<main>
+<div class="row"><input id="q" class="grow" placeholder="ابحث عن منتج أو متجر.."></div>
+<div class="filters" id="filters"></div>
+<div id="alertBanner"></div><p class="small" id="count"></p><div class="grid" id="grid"></div>
+</main><button class="primary fab" id="addBtn">+ إضافة</button></div>
+
+<dialog id="dlg"><form id="form" method="dialog">
+<h2 id="dlgTitle" style="margin:4px 0">إضافة منتج</h2>
+<label>صورة الفاتورة أو المنتج</label>
+<div class="row"><button type="button" class="grow" id="camBtn">📷 تصوير</button><button type="button" class="grow" id="galBtn">🖼️ من الاستوديو</button></div>
+<input id="f_photo" type="file" accept="image/*" capture="environment" class="hidden">
+<input id="f_photoGal" type="file" accept="image/*" class="hidden"><p class="small" id="photoName"></p>
+<label>اسم المنتج</label><input id="f_name" placeholder="مثال: ثلاجة سامسونج">
+<label>التصنيف</label><select id="f_cat"><option>أجهزة منزلية</option><option>إلكترونيات</option><option>سيارة</option><option>أثاث</option><option>سباكة وكهرباء</option><option>أخرى</option></select>
+<label>المتجر</label><input id="f_store">
+<label>تاريخ الشراء</label><input id="f_buy" type="date">
+<label>السعر (ر.س)</label><input id="f_price" type="number" step="any">
+<label>نهاية الضمان</label><input id="f_warranty" type="date">
+<label>ملاحظات (رقم تسلسلي، صيانة، مطالبات)</label><textarea id="f_notes" rows="3"></textarea>
+<div class="row" style="margin-top:16px"><button class="primary grow" value="save">حفظ</button>
+<button type="button" id="delBtn" class="hidden" style="color:var(--danger)">حذف</button>
+<button value="cancel" formnovalidate>إلغاء</button></div>
+</form></dialog>
+
+
+<script>
+"use strict";
+/* التخزين المحلي: IndexedDB على جهاز المستخدم فقط */
+const DB_NAME="home-warranty-local",STORE="warranties";
+let db=null,items=[],filter="الكل",editId=null,photoData=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,1);
+ r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"id"});
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+const tx=m=>db.transaction(STORE,m).objectStore(STORE);
+const reqP=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function load(){items=await reqP(tx("readonly").getAll());render()}
+async function put(it){await reqP(tx("readwrite").put(it));await load()}
+async function del(id){await reqP(tx("readwrite").delete(id));await load()}
+const FILTERS=["الكل","ضمان سارٍ","قرب ينتهي","منتهي الضمان","بدون ضمان","أجهزة منزلية","إلكترونيات","سيارة","أثاث","سباكة وكهرباء","أخرى"];
+$("filters").innerHTML=FILTERS.map(f=>`<button class="chip${f===filter?" on":""}" data-f="${f}">${f}</button>`).join("");
+$("filters").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;
+ document.querySelectorAll(".chip").forEach(ch=>ch.classList.toggle("on",ch.dataset.f===filter));render()};
+$("q").oninput=render;
+function status(p){if(!p.warranty)return["بدون تاريخ ضمان",""];const d=Math.ceil((new Date(p.warranty)-Date.now())/864e5);
+ if(d<0)return[`انتهى الضمان قبل ${-d} يوم`,"expired"];if(d<=90)return[`الضمان ينتهي بعد ${d} يوم`,"near"];return[`الضمان سارٍ — باقي ${d} يوم`,"ok"]}
+function render(){
+ const soon=items.filter(x=>x.warranty&&Math.ceil((new Date(x.warranty)-Date.now())/864e5)<=7);
+ $("alertBanner").innerHTML=soon.length?`<div style="background:#3a2a12;border:1px solid var(--warn);border-radius:14px;padding:12px;margin:8px 0">⚠️ تنبيه: ${soon.length} ضمان ينتهي خلال أسبوع أو انتهى: ${soon.map(x=>esc(x.name)).join("، ")}</div>`:"";
+ const q=$("q").value.trim();
+ let list=items.filter(p=>{
+  const st=status(p)[1];
+  if(filter==="ضمان سارٍ"&&st!=="ok")return false;
+  if(filter==="قرب ينتهي"&&st!=="near")return false;
+  if(filter==="منتهي الضمان"&&st!=="expired")return false;
+  if(filter==="بدون ضمان"&&p.warranty)return false;
+  if(!["الكل","ضمان سارٍ","قرب ينتهي","منتهي الضمان","بدون ضمان"].includes(filter)&&p.category!==filter)return false;
+  return !q||((p.name||"")+" "+(p.store||"")+" "+(p.notes||"")).includes(q)});
+ list.sort((a,b)=>(a.warranty||"9999").localeCompare(b.warranty||"9999"));
+ $("count").textContent=`${list.length} من ${items.length} منتج`;
+ $("grid").innerHTML=list.map(p=>{const[t,cl]=status(p);const img=p.productImage||p.imageData||p.imageUrl;return `<div class="card ${cl}" data-id="${p.id}">
+  <div class="thumb">${img?`<img src="${esc(img)}" alt="${esc(p.name||"")}">`:"🛡️"}</div><div class="body">
+  <div class="name">${esc(p.name||"منتج")}</div><span class="tag">${esc(p.category||"أخرى")}</span>
+  <div class="small badge ${cl}">${t}</div>
+  <div class="small">${p.store?"المتجر: "+esc(p.store)+"<br>":""}${p.buyDate?"الشراء: "+esc(p.buyDate)+"<br>":""}${p.price?"السعر: "+esc(p.price)+" ر.س<br>":""}${p.warranty?"نهاية الضمان: "+esc(p.warranty):""}${p.notes?"<br>"+esc(p.notes):""}</div>
+  </div></div>`}).join("")||'<p class="small">لا توجد منتجات بعد. اضغط «+ إضافة» وصوّر أول فاتورة.</p>';
+}
+$("grid").onclick=e=>{const card=e.target.closest("[data-id]");if(card)openDlg(items.find(p=>p.id===card.dataset.id))};
+function fileData(file){return new Promise(res=>{const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const s=Math.min(1,1000/img.width),cv=document.createElement("canvas");
+ cv.width=img.width*s;cv.height=img.height*s;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+ URL.revokeObjectURL(url);res(cv.toDataURL("image/jpeg",.82))};img.src=url})}
+$("camBtn").onclick=()=>$("f_photo").click();$("galBtn").onclick=()=>$("f_photoGal").click();
+[$("f_photo"),$("f_photoGal")].forEach(i=>i.onchange=async()=>{if(i.files[0]){photoData=await fileData(i.files[0]);$("photoName").textContent="تم اختيار الصورة ✓"}});
+function openDlg(p){
+ editId=p?p.id:null;photoData=p?p.imageData||null:null;
+ $("dlgTitle").textContent=p?"تعديل منتج":"إضافة منتج";
+ $("f_name").value=p?.name||"";$("f_cat").value=p?.category||"أجهزة منزلية";$("f_store").value=p?.store||"";
+ $("f_buy").value=p?.buyDate||"";$("f_price").value=p?.price||"";$("f_warranty").value=p?.warranty||"";$("f_notes").value=p?.notes||"";
+ $("photoName").textContent=photoData?"توجد صورة محفوظة":"";$("delBtn").classList.toggle("hidden",!p);
+ $("dlg").showModal()}
+$("addBtn").onclick=()=>openDlg(null);
+$("delBtn").onclick=async()=>{if(editId&&confirm("حذف هذا المنتج نهائيًا؟")){await del(editId);$("dlg").close()}};
+$("form").addEventListener("submit",async e=>{
+ if(e.submitter&&e.submitter.value==="cancel")return;e.preventDefault();
+ const old=items.find(x=>x.id===editId)||{};
+ const data={...old,id:editId||uid(),name:$("f_name").value.trim()||"منتج مصوّر — يحتاج تسمية",category:$("f_cat").value,
+  store:$("f_store").value.trim(),buyDate:$("f_buy").value||null,price:$("f_price").value||null,
+  warranty:$("f_warranty").value||null,notes:$("f_notes").value.trim(),imageData:photoData,
+  createdAt:old.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+ await put(data);$("dlg").close();
+ if(data.warranty){const d=new Date(data.warranty);d.setDate(d.getDate()-7);
+  const f=v=>v.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("⚠️ ضمان "+data.name+" ينتهي بعد أسبوع")+"&dates="+f(d)+"/"+f(new Date(d.getTime()+36e5))+"&details="+encodeURIComponent("نهاية الضمان: "+data.warranty),"_blank")}});
+$("calBtn").onclick=()=>{
+ const ev=items.filter(x=>x.warranty).map(x=>{
+  const d=new Date(x.warranty);d.setDate(d.getDate()-7);
+  const f=v=>v.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const end=new Date(d.getTime()+36e5);
+  return ["BEGIN:VEVENT","UID:"+x.id+"@home-warranty","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(end),
+  "SUMMARY:⚠️ ضمان "+x.name+" ينتهي بعد أسبوع ("+x.warranty+")","BEGIN:VALARM","TRIGGER:-PT0M","ACTION:DISPLAY","END:VALARM","END:VEVENT"].join("\r\n")});
+ if(!ev.length)return alert("لا توجد ضمانات بتاريخ انتهاء بعد");
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Home Warranty//AR",...ev,"END:VCALENDAR"].join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+ a.download="warranty-alerts.ics";a.click();alert("تم تنزيل ملف التقويم — افتحه لإضافته إلى تقويمك")};
+$("exportBtn").onclick=()=>{const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:"application/json"}));
+ a.download="home-warranty-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async()=>{
+ const f=$("importFile").files[0];if(!f)return;
+ try{const data=JSON.parse(await f.text());
+  if(!Array.isArray(data))throw new Error("صيغة غير صحيحة");
+  if(!confirm("استيراد "+data.length+" منتجًا؟ ستُدمج مع الموجود، وما تطابق معرّفه يُستبدل."))return;
+  for(const p of data)await reqP(tx("readwrite").put({...p,id:p.id||p.docId||uid()}));
+  await load();alert("تم الاستيراد ✓");
+ }catch(err){alert("تعذر الاستيراد: "+err.message)}
+ $("importFile").value=""};
+openDB().then(d=>{db=d;return load()}).catch(e=>{$("count").textContent="تعذر فتح التخزين المحلي: "+e.message});
+</script>
+<footer style="max-width:980px;margin:auto;padding:0 14px 30px;color:#b8ab8a;font-size:12px;line-height:1.8;text-align:center">© 2026 أنس كنتاب — الفواتير والضمان. الاستخدام والنشر مسموحان دون تعديل مع بقاء الإسناد؛ التعديل والأعمال المشتقة بإذن كتابي فقط.<br>بيانات هذه النسخة محفوظة في متصفح هذا الجهاز فقط؛ صدّر نسخة احتياطية دوريًا حتى لا تفقدها عند مسح بيانات المتصفح أو تغيير الجهاز.</footer>
+</body></html>
