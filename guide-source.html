@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>الفواتير والضمان — دليل الاستخدام</title>
+<style>
+@page { size: A4; margin: 2cm 1.8cm; }
+body { direction: rtl; text-align: right; font-family: "Noto Naskh Arabic", "Noto Sans Arabic", sans-serif; font-size: 12pt; line-height: 1.7; color: #1a1a1a; }
+h1 { direction: rtl; text-align: right; font-size: 24pt; color: #6b5510; margin: 0 0 4pt 0; }
+.subtitle { direction: rtl; text-align: right; color: #555; font-size: 12pt; margin: 0 0 16pt 0; }
+h2 { direction: rtl; text-align: right; font-size: 16pt; color: #6b5510; border-bottom: 2pt solid #d9b45c; padding-bottom: 4pt; margin: 20pt 0 10pt 0; }
+h3 { direction: rtl; text-align: right; font-size: 13pt; margin: 14pt 0 4pt 0; }
+p { direction: rtl; text-align: right; margin: 0 0 8pt 0; }
+ol { direction: rtl; text-align: right; margin: 0 0 8pt 0; padding-right: 18pt; }
+li { direction: rtl; text-align: right; margin-bottom: 6pt; }
+table { direction: rtl; width: 99%; border-collapse: collapse; margin: 8pt 0 12pt 0; }
+th, td { direction: rtl; text-align: right; border: 0.5pt solid #e0d2a8; padding: 5pt 14pt 5pt 7pt; vertical-align: top; font-size: 11pt; line-height: 1.5; }
+th { background-color: #6b5510; color: #ffffff; font-weight: bold; }
+table.note { width: 100%; }
+table.note td { background-color: #fff8e6; border: 0.75pt solid #d9a441; }
+table.tip td { background-color: #fdf6e0; border: 0.75pt solid #d9b45c; }
+code { font-family: monospace; font-size: 10.5pt; background-color: #fdf6e0; }
+.footer { direction: rtl; text-align: right; margin-top: 18pt; font-size: 11pt; }
+</style>
+</head>
+<body>
+<h1>🛡️ الفواتير والضمان</h1>
+<p class="subtitle">دليل الاستخدام — النسختان المحلية والسحابية</p>
+<p>«الفواتير والضمان» سجل عربي لفواتير مشترياتك وضماناتها: صورة الفاتورة أو المنتج، المتجر وتاريخ الشراء والسعر ونهاية الضمان، تصنيف وبحث وفلاتر، تنبيه عند قرب انتهاء الضمان، وملف تقويم يذكّرك قبل انتهاء كل ضمان بأسبوع.</p>
+<table class="note" border="1" cellpadding="8" cellspacing="0"><tr><td bgcolor="#fff8e6">💡 صوّر الفاتورة عند الشراء وسجّل نهاية الضمان كما هي مكتوبة فيها أو في بطاقة الضمان؛ فالبرنامج يتابع التاريخ الذي تدخله ولا يحسب مدة الضمان عنك.</td></tr></table>
+
+<h2>الفرق بين النسختين</h2>
+<p>المزايا واحدة في النسختين، والفرق الوحيد هو <strong>أين تُحفظ بياناتك وصورك</strong>:</p>
+<table>
+<colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+<tr><th>&nbsp;وجه المقارنة</th><th>📱 المحلية</th><th>☁️ السحابية</th></tr>
+<tr><td>بدء الاستخدام</td><td>فوري: افتح الملف وابدأ</td><td>إعداد Firebase مرة واحدة</td></tr>
+<tr><td>مكان البيانات والصور</td><td>متصفح جهازك فقط، ولا تغادره</td><td>مشروع Firebase الخاص بك</td></tr>
+<tr><td>حساب أو تسجيل دخول</td><td>لا يحتاج</td><td>دخول Google بقائمة سماح</td></tr>
+<tr><td>العمل دون إنترنت</td><td>نعم، بالكامل</td><td>يحتاج إنترنت للمزامنة</td></tr>
+<tr><td>المزامنة بين الأجهزة</td><td>لا — نقل يدوي بالتصدير والاستيراد</td><td>نعم، فورية</td></tr>
+<tr><td>المشاركة العائلية</td><td>لا</td><td>نعم، لمن تضيف بريده لقائمة السماح</td></tr>
+<tr><td>النسخ الاحتياطي</td><td>يدوي بزر «تصدير نسخة احتياطية»</td><td>محفوظة في سحابتك، مع زر تصدير أيضًا</td></tr>
+<tr><td>التكلفة</td><td>مجانية</td><td>مجانية بخطة Spark للاستخدام العائلي، دون بطاقة دفع</td></tr>
+</table>
+<p><strong>أيّهما تختار؟</strong> إن أردت البدء فورًا على جهاز واحد وبخصوصية كاملة فاختر <strong>المحلية</strong>. وإن أردت المزامنة بين جوالك وحاسوبك أو المشاركة مع أسرتك فاختر <strong>السحابية</strong>.</p>
+
+<h2>النسخة المحلية 📱 — الخطوات</h2>
+<ol>
+<li>افتح ملف <code>local.html</code> في متصفحك (أو الرابط المنشور له). لا حساب ولا إعداد.</li>
+<li>اضغط «+ إضافة»: صوّر الفاتورة أو المنتج أو اختر الصورة من الاستوديو، واكتب اسم المنتج والتصنيف والمتجر وتاريخ الشراء والسعر ونهاية الضمان، ثم «حفظ».</li>
+<li>لاستكمال بيانات أي منتج اضغط بطاقته: عدّل الحقول وأضف ملاحظات مثل الرقم التسلسلي أو سجل الصيانة والمطالبات.</li>
+<li>ابحث من خانة البحث، أو صفِّ بالفلاتر: ضمان سارٍ / قرب ينتهي / منتهي الضمان / بدون ضمان / حسب التصنيف.</li>
+<li>اضغط «📅 تقويم» لتنزيل ملف تذكيرات، وافتحه لإضافته إلى تقويمك؛ يصلك تذكير قبل انتهاء كل ضمان بأسبوع.</li>
+</ol>
+<table class="tip" border="1" cellpadding="8" cellspacing="0"><tr><td bgcolor="#fdf6e0"><strong>النسخ الاحتياطي مهم هنا:</strong> بياناتك وصورك محفوظة في متصفح هذا الجهاز فقط. اضغط «تصدير نسخة احتياطية» دوريًا واحفظ الملف في مكان آمن؛ فمسح بيانات المتصفح أو تغيير الجهاز يفقدك البيانات إن لم تصدّرها. وللنقل إلى جهاز آخر: افتح النسخة المحلية فيه واضغط «استيراد» واختر ملف النسخة الاحتياطية.</td></tr></table>
+
+<h2>النسخة السحابية ☁️ — الخطوات</h2>
+<p>تحتاج إعدادًا مرة واحدة، وبعده تعمل بالمزامنة والمشاركة. بيانات كل مستخدم تُحفظ في مشروع Firebase الخاص به وحده.</p>
+<ol>
+<li>أنشئ مشروعًا مجانيًا في <code>console.firebase.google.com</code> بخطة <strong>Spark</strong> (دون بطاقة دفع أو ترقية).</li>
+<li>فعّل <strong>Authentication</strong> بطريقة دخول Google، وأنشئ قاعدة <strong>Firestore</strong>.</li>
+<li>انسخ قواعد الأمان من ملف <code>firestore.rules</code> المرفق إلى قواعد Firestore في مشروعك، وضع بريدك وبريد من تشاركه مكان <code>you@example.com</code>.</li>
+<li>في ملف <code>cloud.html</code> ضع إعدادات مشروعك مكان قيم <code>YOUR_*</code>، وبريدك وبريد من تشاركه في قائمة السماح <code>ALLOWED</code>. هذه تهيئة نشر، وليست تعديلًا على البرنامج.</li>
+<li>انشر الملف على Firebase Hosting من مشروعك، ثم افتح الرابط وسجّل الدخول بحساب Google المسموح.</li>
+<li>الاستخدام اليومي كما في النسخة المحلية تمامًا، وتتزامن التعديلات فوريًا بين أجهزتك وأجهزة من شاركتهم.</li>
+</ol>
+<table class="tip" border="1" cellpadding="8" cellspacing="0"><tr><td bgcolor="#fdf6e0">من ليس بريده في قائمة السماح لا يستطيع الدخول ولا رؤية بياناتك، حتى لو وصل إلى الرابط. ولإضافة فرد من الأسرة أضف بريده إلى قائمة السماح في الملف وفي قواعد Firestore معًا.</td></tr></table>
+
+<h2>أسئلة شائعة</h2>
+<h3>هل يرى المؤلف أو غيره بياناتي؟</h3>
+<p>لا. في المحلية بياناتك على جهازك فقط، وفي السحابية في مشروع Firebase الخاص بك؛ لا تصل إلى المؤلف ولا إلى أي طرف ثالث.</p>
+<h3>ماذا لو اقترب انتهاء ضمان أو انتهى؟</h3>
+<p>يظهر شريط تنبيه أعلى الصفحة بما ينتهي ضمانه خلال أسبوع أو انتهى، وتُلوَّن بطاقات القريب من الانتهاء (٩٠ يومًا فأقل) والمنتهي، وملف التقويم يذكّرك قبل الانتهاء بأسبوع حتى تتمكن من المطالبة في الوقت المناسب.</p>
+<h3>هل أستطيع الانتقال من المحلية إلى السحابية لاحقًا؟</h3>
+<p>نعم: صدّر نسخة احتياطية من المحلية واحتفظ بها؛ وإدخالها إلى السحابية يكون يدويًا منتجًا منتجًا في الإصدار الحالي.</p>
+<p class="footer">© 2026 أنس كنتاب — الفواتير والضمان. يُسمح باستخدام البرنامج ونشره دون إذن مسبق بشرط عدم تعديله وبقاء اسم المؤلف والإسناد كما هما؛ التعديل وإنشاء الأعمال المشتقة بإذن كتابي من المؤلف فقط.</p>
+</body>
+</html>
